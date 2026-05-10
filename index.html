@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rửa Xe Huy Xuân – Hoằng Giang, Thanh Hóa</title>
+
+  <!-- Icon library -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- File CSS riêng (đặt cùng thư mục với file này) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       POPUP LIÊN HỆ (ẩn mặc định)
+  =========================================== -->
+  <div class="popup-overlay" id="contactPopup" onclick="closePopup(event)">
+    <div class="popup-box">
+      <div class="popup-title">Liên hệ với chúng tôi</div>
+      <div class="popup-sub">Chọn cách bạn muốn liên hệ</div>
+      <div class="popup-btns">
+        <a class="popup-btn zalo" href="https://zalo.me/0393203529" target="_blank">
+          <span style="font-size:20px">💬</span> Nhắn Zalo
+        </a>
+        <a class="popup-btn phone" href="tel:0393203529">
+          <span style="font-size:20px">📞</span> Gọi điện ngay
+        </a>
+      </div>
+      <button class="popup-close" onclick="document.getElementById('contactPopup').classList.remove('show')">Đóng</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       THANH ĐIỀU HƯỚNG
+  =========================================== -->
+  <nav>
+    <div class="logo">RỬA XE <span>HUY XUÂN</span></div>
+    <div class="nav-links">
+      <a onclick="goTo('dich-vu')">Dịch vụ</a>
+      <a onclick="goTo('dich-vu')">Bảng giá</a>
+      <a onclick="goTo('lien-he')">Liên hệ</a>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       BANNER HERO
+  =========================================== -->
+  <div class="hero">
+    <h1>RỬA XE<br><span>HUY XUÂN</span></h1>
+    <p>Dịch vụ rửa xe chuyên nghiệp — xe máy &amp; ô tô sạch bóng, phục vụ tận tâm tại Hoằng Giang, Thanh Hóa</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goTo('dich-vu')">Xem bảng giá</button>
+      <button class="btn-outline" onclick="document.getElementById('contactPopup').classList.add('show')">Liên hệ ngay</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ==========================================
+       PHẦN DỊCH VỤ
+  =========================================== -->
+  <section id="dich-vu">
+    <div class="section-title">DỊCH VỤ <span>CỦA CHÚNG TÔI</span></div>
+    <div class="section-sub">Chọn loại xe để xem chi tiết dịch vụ và bảng giá</div>
+
+    <!-- Accordion: Rửa xe máy -->
+    <div class="accordion">
+      <div class="acc-header" onclick="toggle('bike')">
+        <div class="acc-header-left">
+          <div class="acc-icon bike"><i class="ti ti-motorbike"></i></div>
+          <div>
+            <div class="acc-title">Rửa xe máy <span class="acc-badge">Phổ biến</span></div>
+            <div style="font-size:12px;color:#5a7a96;margin-top:2px;font-style:italic">Xe số, xe ga, xe PKL</div>
+          </div>
+        </div>
+        <i class="ti ti-chevron-down acc-arrow" id="arrow-bike"></i>
+      </div>
+      <div class="acc-body" id="body-bike">
+        <div class="acc-inner">
+          <div class="service-grid">
+            <div class="service-card">
+              <div class="service-name">Xả bẩn</div>
+              <div class="service-price">15.000</div>
+              <div class="service-unit">VNĐ / lần</div>
+              <div class="service-note">Xả nước và lau khô</div>
+            </div>
+            <div class="service-card">
+              <div class="service-name">Rửa xe</div>
+              <div class="service-price">25.000</div>
+              <div class="service-unit">VNĐ / lần</div>
+              <div class="service-note">Rửa xe + bọt tuyết + đánh bóng xe</div>
+            </div>
+            <div class="service-card">
+              <div class="service-name">Thay dầu xe máy</div>
+              <div class="service-price contact">Giá liên hệ</div>
+              <div class="service-unit" style="margin-top:4px">📞 0393 203 529</div>
+              <div class="service-note">Đến trực tiếp cửa hàng chọn loại dầu quý khách mong muốn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion: Rửa xe ô tô -->
+    <div class="accordion">
+      <div class="acc-header" onclick="toggle('car')">
+        <div class="acc-header-left">
+          <div class="acc-icon car"><i class="ti ti-car"></i></div>
+          <div>
+            <div class="acc-title">Rửa xe ô tô <span class="acc-badge" style="background:#1a2e1a;color:#5cd08a">Cao cấp</span></div>
+            <div style="font-size:12px;color:#5a7a96;margin-top:2px;font-style:italic">4 chỗ, 7 chỗ, 9 chỗ, công nông</div>
+          </div>
+        </div>
+        <i class="ti ti-chevron-down acc-arrow" id="arrow-car"></i>
+      </div>
+      <div class="acc-body" id="body-car">
+        <div class="acc-inner">
+          <div class="service-grid">
+            <div class="service-card">
+              <div class="service-name">Rửa ngoài</div>
+              <div class="service-price">50.000</div>
+              <div class="service-unit">VNĐ / lần</div>
+              <div class="service-note">Xả nước + lau khô + bóng lốp</div>
+            </div>
+            <div class="service-card">
+              <div class="service-name">Rửa trong + ngoài</div>
+              <div class="service-price">100.000</div>
+              <div class="service-unit">VNĐ / lần</div>
+              <div class="service-note">Hút bụi + lau nội thất + xả nước + bọt tuyết + lau khô + bóng lốp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion: Sửa chữa xe máy cơ bản -->
+    <div class="accordion">
+      <div class="acc-header" onclick="toggle('repair')">
+        <div class="acc-header-left">
+          <div class="acc-icon" style="background:#2a1a3a;color:#c084fc;"><i class="ti ti-tool"></i></div>
+          <div>
+            <div class="acc-title">Sửa chữa xe máy cơ bản <span class="acc-badge" style="background:#2a1a3a;color:#c084fc">Mới</span></div>
+            <div style="font-size:12px;color:#5a7a96;margin-top:2px;font-style:italic">Bơm xe, vá xăm, thay lốp, thay nhông xích</div>
+          </div>
+        </div>
+        <i class="ti ti-chevron-down acc-arrow" id="arrow-repair"></i>
+      </div>
+      <div class="acc-body" id="body-repair">
+        <div class="acc-inner">
+          <div class="service-grid">
+            <div class="service-card">
+              <div class="service-name">Bơm xe + Vá xăm</div>
+              <div class="service-price contact">Giá liên hệ</div>
+              <div class="service-unit" style="margin-top:4px">📞 0393 203 529</div>
+              <div class="service-note">Xử lý nhanh tại chỗ</div>
+            </div>
+            <div class="service-card">
+              <div class="service-name">Thay xăm + Thay lốp</div>
+              <div class="service-price contact">Giá liên hệ</div>
+              <div class="service-unit" style="margin-top:4px">📞 0393 203 529</div>
+              <div class="service-note">Đa dạng mẫu lốp các loại xe</div>
+            </div>
+            <div class="service-card">
+              <div class="service-name">Thay nhông xích</div>
+              <div class="service-price contact">Giá liên hệ</div>
+              <div class="service-unit" style="margin-top:4px">📞 0393 203 529</div>
+              <div class="service-note">Đảm bảo vận hành êm ái</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Accordion: Đồ uống -->
+    <div class="accordion">
+      <div class="acc-header" onclick="toggle('drink')">
+        <div class="acc-header-left">
+          <div class="acc-icon" style="background:#2a1a10;color:#fb923c;"><i class="ti ti-coffee"></i></div>
+          <div>
+            <div class="acc-title">Đồ uống <span class="acc-badge" style="background:#2a1a10;color:#fb923c">Đặc biệt</span></div>
+            <div style="font-size:12px;color:#5a7a96;margin-top:2px;font-style:italic">Cafe, nước ngọt, nước dừa &amp; rượu đặc sản</div>
+          </div>
+        </div>
+        <i class="ti ti-chevron-down acc-arrow" id="arrow-drink"></i>
+      </div>
+      <div class="acc-body" id="body-drink">
+        <div class="acc-inner">
+          <div class="service-grid">
+            <div class="service-card">
+              <div class="service-name">Cafe</div>
+              <div class="service-price contact">Giá liên hệ</div>
+              <div class="service-unit" style="margin-top:4px">☕ Phục vụ tại chỗ</div>
+              <div class="service-note">Thưởng thức trong khi chờ xe</div>
+            </div>
+            <div class="service-card">
+              <div class="service-name">Nước ngọt / Nước dừa</div>
+              <div class="service-price contact">Giá liên hệ</div>
+              <div class="service-unit" style="margin-top:4px">🥤 Mát lạnh</div>
+              <div class="service-note">Giải khát nhanh chóng</div>
+            </div>
+            <div class="service-card">
+              <div class="service-name">Rượu đặc sản 🍶</div>
+              <div class="service-price contact">Đặt trước</div>
+              <div class="service-unit" style="margin-top:4px">📞 0393 203 529</div>
+              <div class="service-note">Đến trực tiếp hoặc gọi điện để đặt. Rượu nhà nấu thủ công truyền thống</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>  
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==========================================
+       PHẦN LIÊN HỆ & BẢN ĐỒ
+  =========================================== -->
+  <section id="lien-he">
+    <div class="section-title">THÔNG TIN <span>LIÊN HỆ</span></div>
+    <div class="section-sub">Ghé thăm hoặc gọi cho chúng tôi để đặt lịch trước</div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">📞</div>
+        <div>
+          <div class="info-card-label">Điện thoại / Zalo</div>
+          <div class="info-card-value" style="color:#4da3ff;font-size:20px;font-weight:700;letter-spacing:1px">0393 203 529</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🕐</div>
+        <div>
+          <div class="info-card-label">Giờ hoạt động</div>
+          <div class="info-card-value">
+            07:00 – 17:30 hàng ngày<br>
+            <span style="color:#f0b429;font-size:12px;font-style:italic">Mở cả thứ 7, Chủ nhật</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bản đồ + Facebook cạnh nhau -->
+    <div class="map-fb-row">
+
+      <!-- Bản đồ Google Maps -->
+      <div class="map-wrapper">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3729.538!2d105.800702!3d19.866429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313659aa515297e9%3A0x889f5c81b0c9e167!2zUuG7rWEgeGUgSHV5IFh1w6pu!5e0!3m2!1svi!2svn!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Bản đồ Rửa Xe Huy Xuân">
+        </iframe>
+        <div class="map-label">
+          <span style="font-size:16px">📍</span>
+          <span class="map-label-text">Số nhà 01, đường HQ10, thôn Phúc Tiên, xã Hoằng Giang, Thanh Hóa</span>
+          <a class="map-label-link" href="https://maps.app.goo.gl/F75ZqtRf2TtdYCQn6" target="_blank">Mở Google Maps ↗</a>
+        </div>
+      </div>
+
+      <!-- Facebook -->
+      <div class="fb-section" id="facebook">
+        <div class="fb-section-title">THEO DÕI <span>CHÚNG TÔI</span></div>
+        <div class="fb-section-sub">Kết nối với chúng tôi trên Facebook</div>
+        <div class="fb-card">
+          <a href="https://www.facebook.com/profile.php?id=61576460033344" target="_blank" style="text-decoration:none">
+            <div class="fb-icon">F</div>
+          </a>
+          <div class="fb-info">
+            <div class="fb-name">Rửa Xe Huy Xuân</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+  <footer>
+    © 2025 <span>Rửa Xe Huy Xuân</span> — Số nhà 01, đường HQ10, thôn Phúc Tiên, xã Hoằng Giang, Thanh Hóa &nbsp;|&nbsp; 📞 0393 203 529
+  </footer>
+
+  <!-- File JavaScript (đặt cùng thư mục với file này) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
